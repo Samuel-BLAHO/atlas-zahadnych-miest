@@ -1,8 +1,8 @@
 
-import petraImage from '../assets/images/locations/petra.webp'
-import pripyatImage from '../assets/images/locations/pripyat.webp'
-import socotraImage from '../assets/images/locations/socotra.webp'
-import hashimaImage from '../assets/images/locations/hashima.webp'
+import petraImage from '../assets/images/locations/petra.jpg'
+import pripyatImage from '../assets/images/locations/pripyat.jpg'
+import socotraImage from '../assets/images/locations/socotra.jpg'
+import hashimaImage from '../assets/images/locations/hashima.jpg'
 
 export const locations = [
   {

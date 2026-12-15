@@ -1,22 +1,19 @@
 
 <script setup>
-// Import fotografie, ktorú použijeme ako pozadie úvodnej sekcie
 import heroImage from '../assets/images/hero-mystery.jpg'
+import LocationGrid from '../components/LocationGrid.vue'
 </script>
 
 <template>
   <main>
-    <!-- Úvodná sekcia stránky -->
     <section class="hero">
 
-      <!-- Obrázok na pozadí -->
       <img
         :src="heroImage"
         alt="Tajomné staroveké ruiny zahalené v hmle"
         class="hero-image"
       />
 
-      <!-- Obsah úvodnej sekcie -->
       <div class="hero-content">
 
         <p class="hero-subtitle">
@@ -40,7 +37,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
 
       </div>
 
-      <!-- Informácia v spodnej časti fotografie -->
       <div class="hero-bottom">
         <span>DISCOVER THE UNKNOWN</span>
         <span>01 — 06</span>
@@ -48,7 +44,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
 
     </section>
 
-    <!-- Úvod do ďalšieho obsahu -->
     <section id="discover" class="discover-section">
 
       <p class="section-subtitle">01 / DISCOVER</p>
@@ -61,12 +56,13 @@ import heroImage from '../assets/images/hero-mystery.jpg'
       </p>
 
     </section>
+    
+    <LocationGrid />
 
   </main>
 </template>
 
 <style scoped>
-/* HERO SECTION */
 
 .hero {
   position: relative;
@@ -78,7 +74,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   background-color: #101312;
 }
 
-/* Fotografia na pozadí */
 
 .hero-image {
   position: absolute;
@@ -89,7 +84,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   object-position: center;
 }
 
-/* Tmavá vrstva cez fotografiu */
 
 .hero::after {
   content: '';
@@ -103,7 +97,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   );
 }
 
-/* Obsah hero sekcie */
 
 .hero-content {
   position: relative;
@@ -142,7 +135,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   margin-bottom: 35px;
 }
 
-/* Tlačidlo */
 
 .hero-button {
   display: inline-flex;
@@ -165,7 +157,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   font-size: 20px;
 }
 
-/* Spodná časť hero sekcie */
 
 .hero-bottom {
   position: absolute;
@@ -180,7 +171,7 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   letter-spacing: 2px;
 }
 
-/* DISCOVER SECTION */
+
 
 .discover-section {
   padding: 110px 10%;
@@ -211,7 +202,6 @@ import heroImage from '../assets/images/hero-mystery.jpg'
   line-height: 1.8;
 }
 
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
   .hero {
