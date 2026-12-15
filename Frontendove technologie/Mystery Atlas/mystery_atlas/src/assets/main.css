@@ -1,0 +1,22 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@import './base.css';
+
+:root {
+  --color-background: #101312;
+  --color-surface: #1C2420;
+  --color-gold: #B8A477;
+  --color-text: #F1F0E8;
+  --color-green: #718A70;
+  --color-muted: #858B85;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
