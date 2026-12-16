@@ -6,18 +6,18 @@
   <title>Mystery Atlas</title>
   <script>
     const base = '/atlas-zahadnych-miest'
-    const location = window.location
+    const currentUrl = window.location
 
-    const path = location.pathname.slice(base.length) || '/'
-    const query = location.search.slice(1)
-    const hash = location.hash.slice(1)
+    const path = currentUrl.pathname.slice(base.length) || '/'
+    const query = currentUrl.search.slice(1)
+    const hash = currentUrl.hash.slice(1)
 
     const redirectUrl =
       `${base}/?p=${encodeURIComponent(path)}` +
       `&q=${encodeURIComponent(query)}` +
       `&h=${encodeURIComponent(hash)}`
 
-    location.replace(redirectUrl)
+    currentUrl.replace(redirectUrl)
   </script>
 </head>
 <body>
