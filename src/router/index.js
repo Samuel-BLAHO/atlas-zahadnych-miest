@@ -28,6 +28,11 @@ const router = createRouter({
       component: () => import('../views/CategoriesView.vue'),
     },
     {
+      path: '/map',
+      name: 'map',
+      component: () => import('../views/WorldMapView.vue'),
+    },
+    {
       path: '/collection',
       name: 'collection',
       component: () => import('../views/MyCollectionView.vue'),
