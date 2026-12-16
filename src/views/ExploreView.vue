@@ -1,13 +1,38 @@
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { locations } from '../data/locations'
 import LocationCard from '../components/LocationCard.vue'
 
+const route = useRoute()
+
+const validCategories = [
+  'Historical',
+  'Abandoned',
+  'Nature'
+]
+
 const searchQuery = ref('')
 
-const selectedCategory = ref('All')
+const selectedCategory = ref(
+  typeof route.query.category === 'string' &&
+  validCategories.includes(route.query.category)
+    ? route.query.category
+    : 'All'
+)
+
+watch(
+  () => route.query.category,
+  (category) => {
+    selectedCategory.value =
+      typeof category === 'string' &&
+      validCategories.includes(category)
+        ? category
+        : 'All'
+  }
+)
 
 const selectedCountry = ref('All')
 

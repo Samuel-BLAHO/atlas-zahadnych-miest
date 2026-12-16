@@ -1,8 +1,11 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useCollectionStore } from '../stores/collection'
 
 const menuOpen = ref(false)
+
+const collectionStore = useCollectionStore()
 
 const navigation = [
   { name: 'Home', path: '/' },
@@ -37,6 +40,13 @@ const navigation = [
         @click="menuOpen = false"
       >
         {{ item.name }}
+
+        <span
+          v-if="item.path === '/collection' && collectionStore.collectionCount > 0"
+          class="collection-badge"
+        >
+          {{ collectionStore.collectionCount }}
+        </span>
       </RouterLink>
     </nav>
   </header>
@@ -74,6 +84,9 @@ nav {
 }
 
 nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #858b85;
   font-size: 13px;
   transition: color 0.3s;
@@ -82,6 +95,20 @@ nav a {
 nav a:hover,
 nav a.router-link-active {
   color: #b8a477;
+}
+
+.collection-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 50%;
+  background: #b8a477;
+  color: #101312;
+  font-size: 10px;
+  font-weight: 600;
 }
 
 .menu-toggle {

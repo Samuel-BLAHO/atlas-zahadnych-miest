@@ -3,6 +3,9 @@
 import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { locations } from '../data/locations'
+import { useCollectionStore } from '../stores/collection'
+
+const collectionStore = useCollectionStore()
 
 const route = useRoute()
 
@@ -33,6 +36,23 @@ const location = computed(() => {
         <p class="detail-subtitle">
           {{ location.subtitle }}
         </p>
+
+        <button
+            class="save-button"
+            type="button"
+            @click="collectionStore.toggleLocation(location)"
+            >
+            <span>
+              {{ collectionStore.isSaved(location.slug)
+                ? 'REMOVE FROM MY COLLECTION'
+                : 'SAVE TO MY COLLECTION'
+              }}
+            </span>
+
+            <span>
+                {{ collectionStore.isSaved(location.slug) ? '✓' : '＋' }}
+            </span>
+        </button>
       </div>
     </section>
 
@@ -226,6 +246,26 @@ const location = computed(() => {
   gap: 30px;
   padding: 23px 0;
   border-bottom: 1px solid rgba(184, 164, 119, 0.15);
+}
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 25px;
+  padding: 15px 22px;
+  background: rgba(184, 164, 119, 0.1);
+  border: 1px solid #b8a477;
+  color: #b8a477;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.save-button:hover {
+  background: #b8a477;
+  color: #101312;
 }
 
 .fact-number {
