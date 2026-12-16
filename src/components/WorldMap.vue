@@ -46,6 +46,20 @@ function updateMarkers() {
         }
       ).addTo(markersLayer)
 
+      marker.on('mouseover', () => {
+        marker.setStyle({
+          radius: 10,
+          weight: 2.5
+        })
+      })
+
+      marker.on('mouseout', () => {
+        marker.setStyle({
+          radius: 8,
+          weight: 2
+        })
+      })
+
       marker.bindTooltip(location.name)
 
       marker.on('click', () => {
@@ -66,7 +80,7 @@ onMounted(() => {
     maxZoom: 18
   }).addTo(map)
 
-  markersLayer = L.layerGroup().addTo(map)
+    markersLayer = L.layerGroup().addTo(map)
 
     updateMarkers()
 
@@ -158,7 +172,7 @@ onBeforeUnmount(() => {
 }
 
 :deep(.leaflet-tile) {
-  filter: grayscale(0.85) invert(1) hue-rotate(180deg) brightness(0.65) contrast(1.1);
+  filter: grayscale(0.85) invert(1) hue-rotate(180deg) brightness(0.75) contrast(1.05);
 }
 
 :deep(.leaflet-control-attribution) {
@@ -168,6 +182,17 @@ onBeforeUnmount(() => {
 
 :deep(.leaflet-control-attribution a) {
   color: #b8a477;
+}
+
+:deep(.leaflet-control-zoom a) {
+  background: #1c2420;
+  color: #b8a477;
+  border-color: rgba(184, 164, 119, 0.3);
+}
+
+:deep(.leaflet-control-zoom a:hover) {
+  background: #29312e;
+  color: #f1f0e8;
 }
 
 :deep(.leaflet-tooltip) {

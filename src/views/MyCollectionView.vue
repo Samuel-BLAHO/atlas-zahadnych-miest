@@ -2,6 +2,7 @@
 <script setup>
 import { useCollectionStore } from '../stores/collection'
 import LocationCard from '../components/LocationCard.vue'
+import PageHeading from '../components/PageHeading.vue'
 
 const collectionStore = useCollectionStore()
 </script>
@@ -9,16 +10,12 @@ const collectionStore = useCollectionStore()
 <template>
   <main class="collection-page">
 
-    <section class="collection-hero">
-      <p class="section-label">YOUR PERSONAL ATLAS</p>
-
-      <h1>My <span>Collection.</span></h1>
-
-      <p>
-        A personal collection of extraordinary places
-        and stories worth remembering.
-      </p>
-    </section>
+    <PageHeading
+      label="YOUR PERSONAL ATLAS"
+      title="My"
+      highlight="Collection."
+      description="A personal collection of extraordinary places and stories worth remembering."
+    />
 
     <section class="collection-content">
 
@@ -85,35 +82,6 @@ const collectionStore = useCollectionStore()
   color: #f1f0e8;
 }
 
-.collection-hero {
-  padding: 100px 8% 85px;
-  text-align: center;
-  background: linear-gradient(180deg, #171e1a, #101312);
-}
-
-.section-label {
-  color: #b8a477;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-}
-
-.collection-hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 7vw, 75px);
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-
-.collection-hero h1 span {
-  color: #b8a477;
-}
-
-.collection-hero > p:last-child {
-  color: #858b85;
-  font-size: 14px;
-  line-height: 1.8;
-}
 
 .collection-content {
   padding: 65px 6% 100px;

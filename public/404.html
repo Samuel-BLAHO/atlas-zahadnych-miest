@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>Mystery Atlas</title>
+  <script>
+    const base = '/atlas-zahadnych-miest'
+    const location = window.location
+
+    const path = location.pathname.slice(base.length) || '/'
+    const query = location.search.slice(1)
+    const hash = location.hash.slice(1)
+
+    const redirectUrl =
+      `${base}/?p=${encodeURIComponent(path)}` +
+      `&q=${encodeURIComponent(query)}` +
+      `&h=${encodeURIComponent(hash)}`
+
+    location.replace(redirectUrl)
+  </script>
+</head>
+<body>
+</body>
+</html>
