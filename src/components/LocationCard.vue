@@ -37,10 +37,13 @@ defineProps({
         {{ location.description }}
       </p>
 
-      <div class="card-footer">
+      <RouterLink
+        :to="`/explore/${location.slug}`"
+        class="card-footer"
+      >
         <span>DISCOVER LOCATION</span>
         <span class="card-arrow">→</span>
-      </div>
+      </RouterLink>
 
     </div>
 
@@ -119,6 +122,7 @@ defineProps({
 
 
 .card-footer {
+  text-decoration: none;
   display: flex;
   justify-content: space-between;
   align-items: center;

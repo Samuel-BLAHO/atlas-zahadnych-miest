@@ -4,6 +4,7 @@ import pripyatImage from '../assets/images/locations/pripyat.jpg'
 import socotraImage from '../assets/images/locations/socotra.jpg'
 import hashimaImage from '../assets/images/locations/hashima.jpg'
 
+
 export const locations = [
   {
     id: 1,
@@ -12,7 +13,14 @@ export const locations = [
     country: 'Jordan',
     category: 'Historical',
     description: 'The ancient city carved into rose-red stone.',
-    image: petraImage
+    image: petraImage,
+    subtitle: 'The lost city carved in stone',
+    longDescription: 'Hidden among the sandstone mountains of southern Jordan, Petra was once an important centre of the Nabataean civilisation. Its remarkable buildings were carved directly into the surrounding rock.',
+    facts: [
+      'Located in southern Jordan.',
+      'Once an important Nabataean trading centre.',
+      'Famous for its architecture carved into sandstone.'
+    ]
   },
   {
     id: 2,
@@ -21,7 +29,14 @@ export const locations = [
     country: 'Ukraine',
     category: 'Abandoned',
     description: 'A forgotten city frozen in time.',
-    image: pripyatImage
+    image: pripyatImage,
+    subtitle: 'A city frozen in time',
+    longDescription: 'Pripyat was established in 1970 near the Chernobyl Nuclear Power Plant. Following the nuclear disaster in 1986, the city was evacuated and gradually became one of the most recognisable abandoned places in the world.',
+    facts: [
+      'Founded in 1970.',
+      'Located near the Chernobyl Nuclear Power Plant.',
+      'Evacuated following the 1986 nuclear disaster.'
+    ]
   },
   {
     id: 3,
@@ -30,7 +45,14 @@ export const locations = [
     country: 'Yemen',
     category: 'Nature',
     description: 'An extraordinary island with otherworldly landscapes.',
-    image: socotraImage
+    image: socotraImage,
+    subtitle: 'An island unlike any other',
+    longDescription: 'Socotra is an isolated archipelago in the Arabian Sea, known for its unusual landscapes and remarkable biodiversity. Many of its plant species are found nowhere else on Earth.',
+    facts: [
+      'Located in the Arabian Sea.',
+      'Part of Yemen.',
+      'Famous for its endemic plant species and dragon blood trees.'
+    ]
   },
   {
     id: 4,
@@ -39,6 +61,14 @@ export const locations = [
     country: 'Japan',
     category: 'Abandoned',
     description: 'A deserted island shaped by its industrial past.',
-    image: hashimaImage
+    image: hashimaImage,
+    subtitle: 'The forgotten island',
+    longDescription: 'Hashima Island, also known as Gunkanjima, was once a densely populated coal mining community. After the mine closed in 1974, the island was abandoned and its concrete buildings were left behind.',
+    facts: [
+      'Located in Nagasaki Prefecture, Japan.',
+      'Formerly an important coal mining settlement.',
+      'Abandoned after the mine closed in 1974.'
+    ]
   }
 ]
+

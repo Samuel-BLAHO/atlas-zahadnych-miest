@@ -18,10 +18,18 @@ const router = createRouter({
       component: () => import('../views/ExploreView.vue'),
     },
     {
+      path: '/explore/:slug',
+      name: 'location-detail',
+      component: () => import('../views/LocationDetailView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       component: () => import('../views/AboutView.vue'),
     },
+
+
+
   ],
 })
 

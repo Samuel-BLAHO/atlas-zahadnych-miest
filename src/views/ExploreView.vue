@@ -155,8 +155,8 @@ function resetFilters() {
             v-model="sortOrder"
           >
             <option value="default">Default order</option>
-            <option value="az">Name A–Z</option>
-            <option value="za">Name Z–A</option>
+            <option value="az">Name A-Z</option>
+            <option value="za">Name Z-A</option>
           </select>
         </div>
 
